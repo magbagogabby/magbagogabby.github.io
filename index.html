@@ -3,64 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Faith In Life</title>
+<title>Faith in Life Studio — Desktop publishing app for Faith In Life</title>
+<meta name="description" content="Faith in Life Studio is a desktop application used by Faith In Life to review and publish its own daily Gospel video to its TikTok account through TikTok's official Login Kit and Content Posting API.">
+<link rel="icon" type="image/png" href="./assets/app-icon.png">
 <style>
-  body{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;background:#fff}
-  h1{font-size:1.7rem;line-height:1.25;margin:0 0 .35rem}
-  h2{font-size:1.15rem;margin:2.1rem 0 .5rem}
-  .updated{color:#666;font-size:.9rem;margin:0 0 1.6rem}
-  nav{font-size:.9rem;margin:0 0 2rem;padding-bottom:.9rem;border-bottom:1px solid #e5e5e5}
-  nav a{color:#0b5cad;text-decoration:none;margin-right:1rem}
-  nav a:hover{text-decoration:underline}
-  ul{padding-left:1.25rem}
-  li{margin:.25rem 0}
-  a{color:#0b5cad}
-  footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #e5e5e5;color:#666;font-size:.9rem}
+  :root{
+    --ink:#1e1c18; --muted:#5f5a50; --line:#e3dccd; --bg:#faf7f1; --card:#fff;
+    --accent:#1b6e4b; --accent-dark:#14523a; --warm:#f1ead9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+  .brand{display:flex;align-items:center;gap:.65rem;font-weight:700;text-decoration:none;color:var(--ink);letter-spacing:.01em}
+  .brand img{width:34px;height:34px;border-radius:8px}
+  nav a{color:var(--ink);text-decoration:none;margin-left:1.4rem;font-size:.95rem}
+  nav a:hover{color:var(--accent)}
+  .hero{padding:4.2rem 0 3.4rem;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+  h1{font-size:2.65rem;line-height:1.12;margin:0 0 1rem;letter-spacing:-.015em}
+  .lead{font-size:1.16rem;color:var(--muted);max-width:34rem;margin:0 0 1.7rem}
+  .btns a{display:inline-block;text-decoration:none;font-weight:600;border-radius:9px;padding:.72rem 1.15rem;margin-right:.6rem;margin-bottom:.5rem}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:#fff}
+  .app-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.5rem;box-shadow:0 18px 40px -28px rgba(40,30,10,.45)}
+  .app-head{display:flex;align-items:center;gap:.9rem;padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+  .app-head img{width:56px;height:56px;border-radius:12px}
+  .app-head b{display:block;font-size:1.05rem}
+  .app-head span{font-size:.85rem;color:var(--muted)}
+  .app-row{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;font-size:.92rem;flex-wrap:wrap}
+  .app-row span:first-child{color:var(--muted)}
+  .pill{background:var(--warm);border-radius:100px;padding:.1rem .6rem;font-size:.78rem;font-weight:600;margin-right:.25rem}
+  section{padding:3.2rem 0}
+  h2{font-size:1.65rem;letter-spacing:-.01em;margin:0 0 .6rem}
+  .sub{color:var(--muted);max-width:44rem;margin:0 0 2rem}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+  .card h3{margin:.2rem 0 .5rem;font-size:1.08rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .num{display:inline-flex;width:30px;height:30px;border-radius:8px;background:var(--warm);color:var(--accent-dark);font-weight:700;align-items:center;justify-content:center;font-size:.9rem}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.94rem}
+  th{background:var(--warm);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:#f3efe6;padding:.08em .35em;border-radius:4px}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+  .steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.95rem 1.1rem .95rem 3.2rem;position:relative;font-size:.96rem}
+  .steps li:before{counter-increment:step;content:counter(step);position:absolute;left:.95rem;top:.95rem;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+  .steps b{display:block}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.7rem}
+  summary{font-weight:600;cursor:pointer}
+  details p{margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+  .band{background:var(--accent-dark);color:#fff;border-radius:16px;padding:2rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+  .band h2{margin:0 0 .3rem;color:#fff}
+  .band p{margin:0;color:#d7e8de;max-width:36rem}
+  .band a{background:#fff;color:var(--accent-dark);font-weight:700;text-decoration:none;padding:.7rem 1.1rem;border-radius:9px}
+  footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;color:var(--muted);font-size:.9rem;background:var(--card)}
+  footer a{color:var(--ink)}
+  .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  @media (max-width:820px){
+    .hero-grid,.cards,.two{grid-template-columns:1fr}
+    h1{font-size:2.1rem}
+    nav a{margin-left:.9rem;font-size:.88rem}
+  }
 </style>
 </head>
 <body>
 
-<nav>
-  <a href="./">Privacy Policy</a>
-  <a href="./terms.html">Terms of Service</a>
-</nav>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="./assets/app-icon.png" alt="Faith in Life Studio app icon">Faith in Life Studio</a>
+    <nav>
+      <a href="#what">What it does</a>
+      <a href="#tiktok">TikTok integration</a>
+      <a href="#faq">FAQ</a>
+      <a href="./privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
 
-<h1>Privacy Policy</h1>
-<p class="updated">Effective date: September 29, 2026 · Last updated: October 11, 2026</p>
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Desktop application · Windows</span>
+      <h1>Faith in Life Studio</h1>
+      <p class="lead">A desktop publishing application that helps Faith In Life review and publish its daily Catholic Gospel video to its own TikTok account, @faithinlife76 — one video a day, checked by a person before anything goes out.</p>
+      <div class="btns">
+        <a class="btn-primary" href="#tiktok">How the TikTok integration works</a>
+        <a class="btn-ghost" href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="app-card" aria-label="Application summary">
+      <div class="app-head">
+        <img src="./assets/app-icon.png" alt="Faith in Life Studio app icon">
+        <div><b>Faith in Life Studio</b><span>Version 1.0 · Desktop app for Windows</span></div>
+      </div>
+      <div class="app-row"><span>Connected account</span><span>@faithinlife76 (our own)</span></div>
+      <div class="app-row"><span>TikTok products used</span><span><span class="pill">Login Kit</span><span class="pill">Content Posting API</span></span></div>
+      <div class="app-row"><span>Scopes requested</span><span>user.info.basic · video.publish · video.upload</span></div>
+      <div class="app-row"><span>Daily volume</span><span>1 video per day</span></div>
+      <div class="app-row"><span>Where data is stored</span><span>Locally on this computer</span></div>
+    </div>
+  </div>
+</div>
 
-<p>Faith In Life operates the Faith In Life Publisher mobile application or website. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our service and the choices you have associated with that data.</p>
+<section id="what">
+  <div class="wrap">
+    <h2>What Faith in Life Studio does</h2>
+    <p class="sub">Faith In Life publishes a short devotional video every day. Faith in Life Studio is the desktop tool the ministry uses to take that day's finished video file and caption, show exactly which TikTok account will receive it, let the creator choose every posting option, and then publish it through TikTok's official API.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="num">1</span>
+        <h3>Connect with TikTok</h3>
+        <p>Sign-in uses TikTok Login Kit (OAuth 2.0 with PKCE). The consent screen and the code exchange happen between this computer and TikTok; the access and refresh tokens are stored locally and never sent anywhere else.</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span>
+        <h3>Compose the post</h3>
+        <p>The compose screen loads the creator's own avatar, nickname and @username from TikTok's Query Creator Info call. Privacy is chosen from the account's available options with no default, interaction controls start unchecked, and the caption and video can be reviewed before posting.</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span>
+        <h3>Publish or save as draft</h3>
+        <p>Publishing uses TikTok's Content Posting API. Direct Post sends the one approved video to the connected account; the Upload endpoint can also place the video in the TikTok inbox as a draft for the creator to finish in the app.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2>Information Collection and Use</h2>
-<p>We collect several different types of information for various purposes to provide and improve our service to you. When you use our app and choose to log in using Facebook or other provided features, we may collect personally identifiable information, including your name, email address, and public profile information provided by the authentication service. We also automatically collect certain information about your device and how you interact with the app to help us troubleshoot and improve performance.</p>
+<section id="tiktok" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>TikTok integration</h2>
+    <p class="sub">Faith in Life Studio uses two TikTok products, each for a single clearly-defined purpose, and only for the one TikTok account that Faith In Life operates.</p>
+    <table>
+      <thead>
+        <tr><th style="width:22%">Product / scope</th><th style="width:38%">What it is used for</th><th>What the app reads or sends</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Login Kit</b><br><code>user.info.basic</code></td>
+          <td>Connecting the ministry's own TikTok account @faithinlife76 to the desktop app at setup, through TikTok's standard authorization screen. Re-authorization happens when the login expires.</td>
+          <td>Reads the creator's basic profile (display name, avatar) so the compose screen can show which account will publish.</td>
+        </tr>
+        <tr>
+          <td><b>Content Posting API — Direct Post</b><br><code>video.publish</code></td>
+          <td>Publishing the day's single, human-reviewed devotional video to the connected account after the creator confirms the privacy setting, interactions and caption on the compose screen.</td>
+          <td>Sends: the video file (<code>FILE_UPLOAD</code>), its caption, the chosen privacy level, and the interaction settings. Reads: creator info and publish status.</td>
+        </tr>
+        <tr>
+          <td><b>Content Posting API — Upload</b><br><code>video.upload</code></td>
+          <td>Fallback path: placing the day's video in the TikTok inbox as a draft for the creator to review and post by hand in the TikTok app.</td>
+          <td>Sends: the video file. Reads: publish status. Nothing is published without the creator finishing the draft in TikTok.</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3 style="margin:2.2rem 0 .8rem;font-size:1.15rem">Posting flow, end to end</h3>
+    <ol class="steps">
+      <li><b>Authorize once.</b> The creator signs in to TikTok on TikTok's own consent page and approves the requested scopes. The app receives a code on a local loopback address (127.0.0.1), exchanges it for tokens, and keeps them on this computer only.</li>
+      <li><b>Load the day's video.</b> The day's finished video and caption file are opened in the app. Nothing is selected or published automatically.</li>
+      <li><b>Check the creator info.</b> The app calls Query Creator Info and displays the connected account's avatar, nickname and @username.</li>
+      <li><b>Choose the posting options.</b> Privacy has no default and is picked from the account's own options. Allow Comment, Duet and Stitch are unchecked until the creator ticks them, and are greyed out if the account has disabled them. Commercial content disclosure is off by default. The caption stays editable.</li>
+      <li><b>Post.</b> After the creator presses “Post to TikTok”, the app initialises a Content Posting API request, uploads the file, and polls TikTok for the publish status, which is shown on screen.</li>
+    </ol>
+  </div>
+</section>
 
-<h2>Use of Data</h2>
-<p>Faith In Life Publisher uses the collected data for various purposes: to provide and maintain our service, to notify you about changes to our service, to allow you to participate in interactive features of our service when you choose to do so, to provide customer support, and to monitor the usage of the service.</p>
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>Where it runs</h2>
+      <p class="sub" style="margin-bottom:1rem">Faith in Life Studio is a Windows desktop application. It runs on the ministry's own computer and talks directly to TikTok's API over the internet; there is no third-party server in between.</p>
+      <ul style="margin:0;color:var(--muted);font-size:.96rem;padding-left:1.2rem">
+        <li>Platform: Windows 10/11 desktop</li>
+        <li>Network: outbound HTTPS to open.tiktokapis.com only, plus the localhost callback used during sign-in</li>
+        <li>Storage: access and refresh tokens and a local publishing log, kept on this computer</li>
+        <li>Accounts served: one — the Faith In Life TikTok account @faithinlife76</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Your data</h2>
+      <p class="sub" style="margin-bottom:1rem">The app does not collect viewer data, followers, messages or analytics, and never sells or shares TikTok data. The only data handled is what is needed to sign in and to publish the creator's own video.</p>
+      <ul style="margin:0;color:var(--muted);font-size:.96rem;padding-left:1.2rem">
+        <li><a href="./privacy.html">Privacy Policy</a> — what is stored and how access is revoked</li>
+        <li><a href="./terms.html/">Terms of Service</a> — what the app does and its limits</li>
+        <li>Access can be revoked at any time in TikTok: Settings and privacy → Security and permissions → Manage app permissions</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<h2>TikTok Integration</h2>
-<p>Faith In Life Publisher connects to TikTok through TikTok's Login Kit and Content Posting API, and only with authorization you grant on TikTok's own consent screen. Through that connection we:</p>
-<ul>
-  <li>read basic profile information (display name and avatar) solely to confirm which TikTok account you have connected;</li>
-  <li>upload the video files you ask us to upload to that account as a draft, so that you can review, edit and publish the post yourself in the TikTok app.</li>
-</ul>
-<p>We do not access your TikTok followers, messages, or analytics, and we do not read or collect the content of your TikTok account. We do not sell or share TikTok data with third parties, and we do not use it for advertising. The access and refresh tokens issued by TikTok are stored locally on the device that runs the tool and are not transmitted to anyone else. Video files uploaded this way are stored by TikTok under TikTok's own Privacy Policy.</p>
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details open>
+      <summary>Who is the app for?</summary>
+      <p>Faith in Life Studio is operated by the Faith In Life ministry for its own TikTok account, @faithinlife76, which publishes one Gospel devotional video each day. It is not offered as a service to other TikTok users.</p>
+    </details>
+    <details>
+      <summary>Does the app post without a person reviewing the video?</summary>
+      <p>No. Each day's video and caption are produced and checked by the ministry's editorial process before they reach the app. The creator then confirms the privacy setting, caption and posting options on the compose screen and presses “Post to TikTok”.</p>
+    </details>
+    <details>
+      <summary>Which TikTok permissions are requested and why?</summary>
+      <p>Login Kit with <code>user.info.basic</code> displays the connected account (avatar, nickname, @username). <code>video.publish</code> is used to publish the day's one video via Direct Post. <code>video.upload</code> is used only for the draft-to-inbox fallback. No other scope is requested.</p>
+    </details>
+    <details>
+      <summary>How can access be removed?</summary>
+      <p>Revoke Faith in Life Studio in TikTok under Settings and privacy → Security and permissions → Manage app permissions. The app's stored tokens can then be deleted from the computer. Contact us at the address below for any data request.</p>
+    </details>
+  </div>
+</section>
 
-<h2>Data Retention and Your Choices</h2>
-<p>Authorization tokens are kept only for as long as the connection is active. You can end our access at any time by revoking Faith In Life Publisher in your TikTok settings (Settings and privacy → Security and permissions → Manage app permissions) or in the equivalent settings of any other connected platform. You may also ask us to delete any personal data we hold by writing to the address below.</p>
-
-<h2>Security of Data</h2>
-<p>The security of your data is important to us, but remember that no method of transmission over the internet or method of electronic storage is 100 percent secure. While we strive to use commercially acceptable means to protect your personal data, we cannot guarantee its absolute security.</p>
-
-<h2>Children's Privacy</h2>
-<p>Our service does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from anyone under the age of 13. If you are a parent or guardian and you are aware that your child has provided us with personal data, please contact us.</p>
-
-<h2>Changes to This Privacy Policy</h2>
-<p>We may update our privacy policy from time to time. We will notify you of any changes by posting the new privacy policy on this page. You are advised to review this privacy policy periodically for any changes.</p>
-
-<h2>Contact Us</h2>
-<p>If you have any questions about this privacy policy, please contact us by email at <a href="mailto:catholicfaithinlife@gmail.com">catholicfaithinlife@gmail.com</a>.</p>
+<div class="wrap" style="padding-bottom:3rem">
+  <div class="band">
+    <div>
+      <h2>Faith In Life</h2>
+      <p>Daily Catholic Gospel reflections — Father Conor Donnelly's <em>iPray with the Gospel</em> schedule, applied to ordinary life.</p>
+    </div>
+    <a href="mailto:catholicfaithinlife@gmail.com">catholicfaithinlife@gmail.com</a>
+  </div>
+</div>
 
 <footer>
-  <p>Faith In Life · <a href="./">Privacy Policy</a> · <a href="./terms.html">Terms of Service</a></p>
+  <div class="wrap foot">
+    <div>© 2026 Faith In Life · Faith in Life Studio desktop application</div>
+    <div><a href="./">Home</a> · <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html/">Terms of Service</a> · <a href="mailto:catholicfaithinlife@gmail.com">Contact</a></div>
+  </div>
 </footer>
 
 </body>
