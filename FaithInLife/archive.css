@@ -100,6 +100,7 @@ h1 em{font-style:italic;color:var(--gold)}
 .pill--yt-short:hover,.pill--yt-long:hover{background:#c4302b;border-color:#c4302b}
 .pill--yt-long{letter-spacing:.06em}
 .pill--threads:hover{background:#111;border-color:#111}
+.pill--tiktok:hover{background:#fe2c55;border-color:#fe2c55}
 /* a day with more than one package: the marker jumps to the day's list row */
 .pill--more{color:var(--gold);border-style:dashed;letter-spacing:.02em}
 .pill--more:hover{background:var(--gold);border-color:var(--gold);color:var(--paper)}
